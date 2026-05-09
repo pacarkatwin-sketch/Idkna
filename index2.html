@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Terkunci</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .logo-img {
+            width: 150px;
+            filter: drop-shadow(0 0 10px red);
+            margin-bottom: 10px;
+        }
+
+        .by-gilbert {
+            color: red;
+            font-weight: bold;
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .timer {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Kotak merah putus-putus seperti di gambar */
+        .warning-box {
+            border: 2px dashed red;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: rgba(255, 0, 0, 0.05);
+        }
+
+        .warning-text {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .phone-num {
+            color: white;
+            font-size: 18px;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* Input dan Tombol gaya modern melengkung */
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            background: #111;
+            border: 2px solid #333;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 2px solid red;
+            border-radius: 15px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: red;
+        }
+
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: black; z-index: 999; display: flex;
+            align-items: center; justify-content: center; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div id="overlay" onclick="startPrank()">
+    <h2 style="color:red;">KLIK UNTUK MEMULAI PROSES...</h2>
+</div>
+
+<div class="container">
+    <!-- Ganti URL ini dengan link gambar logo Anonymous kamu -->
+    <img src="https://ibb.co" class="logo-img" alt="Logo">
+    
+    <p class="by-gilbert">BY GILBERT! 💀</p>
+    <p class="timer" id="display-timer">23:59:31</p>
+
+    <div class="warning-box">
+        <p class="warning-text">HP ANDA TELAH TERKUNCII! Kirim 500K ke nomor ini jika ingin normal kembali:</p>
+        <span class="phone-num">+62-857-5772-8586</span>
+        <p class="warning-text" style="font-size: 10px;">GAK ADA KABAR DALAM 24 JAM? HP NONAKTIF SELAMANYA!</p>
+    </div>
+
+    <input id="code" type="text" placeholder="KODE AKSES">
+    <button onclick="checkCode()">Cek Kode</button>
+    <p id="result" style="margin-top: 10px;"></p>
+</div>
+
+<script>
+    function startPrank() {
+        document.getElementById('overlay').style.display = 'none';
+        var el = document.documentElement;
+        if (el.requestFullscreen) el.requestFullscreen();
+        startTimer();
+    }
+
+    function startTimer() {
+        let timer = 24 * 60 * 60;
+        setInterval(() => {
+            timer--;
+            let hours = Math.floor(timer / 3600);
+            let minutes = Math.floor((timer % 3600) / 60);
+            let seconds = timer % 60;
+            document.getElementById('display-timer').innerText = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }, 1000);
+    }
+
+    function checkCode() {
+        let code = document.getElementById("code").value;
+        if (code === "GILBERT123") {
+            document.getElementById("result").innerText = "Kode benar! Membuka...";
+            document.getElementById("result").style.color = "green";
+            if (document.exitFullscreen) document.exitFullscreen();
+            setTimeout(() => { window.location.href = "https://google.com"; }, 2000);
+        } else {
+            document.getElementById("result").innerText = "Kode salah!";
+            document.getElementById("result").style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
